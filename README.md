@@ -30,9 +30,12 @@ python -m venv .venv
 .venv\Scripts\activate        # Windows
 # source .venv/bin/activate   # Mac / Linux
 pip install -r requirements.txt
+python -m app.seed            # adds sample data (run once)
 uvicorn app.main:app --reload
 ```
 Then open http://127.0.0.1:8000/docs to see the API documentation.
+
+Demo login created by the seed script: `demo` / `demo1234`.
 
 ## Run the tests
 ```bash

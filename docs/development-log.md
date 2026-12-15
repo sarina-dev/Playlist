@@ -5,3 +5,12 @@
 - Set up the FastAPI backend with a `/health` endpoint.
 - Configured the SQLite database connection.
 - Added the first automated test.
+
+## Day 2
+- Created the database models: users, artists, albums, tracks,
+  playlists, playlist tracks and favorites.
+- Added constraints so a track cannot be added twice to the same
+  playlist or favorited twice by the same user.
+- Added password hashing helpers.
+- Added a seed script with sample artists, albums and tracks.
+- Added tests for the models and the seed script.
