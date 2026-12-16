@@ -14,3 +14,10 @@
 - Added password hashing helpers.
 - Added a seed script with sample artists, albums and tracks.
 - Added tests for the models and the seed script.
+
+## Day 3
+- Added the REST API: tracks, artists, albums, search, playlists
+  and favorites.
+- Added registration, login and token-based authentication.
+- Playlists and favorites belong to a user and need a login token.
+- Added API tests that run on a temporary in-memory database.
