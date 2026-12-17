@@ -18,7 +18,7 @@ University course project.
 ```
 Playlist/
 ├── backend/    # REST API and database
-├── web/        # website (coming soon)
+├── web/        # website (HTML, CSS, JavaScript)
 ├── docs/       # documentation and development log
 └── README.md
 ```
@@ -57,6 +57,11 @@ Demo login created by the seed script: `demo` / `demo1234`.
 
 To use the endpoints that need a login in the `/docs` page: call
 `/auth/login`, copy the `access_token`, click **Authorize** and paste it.
+
+## Run the website
+The website is plain HTML, CSS and JavaScript, so nothing needs to be installed.
+1. Start the backend (see above).
+2. Open `web/index.html` in your browser.
 
 ## Run the tests
 ```bash
