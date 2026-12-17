@@ -21,3 +21,10 @@
 - Added registration, login and token-based authentication.
 - Playlists and favorites belong to a user and need a login token.
 - Added API tests that run on a temporary in-memory database.
+
+## Day 4
+- Created the `web` folder with the page layout: sidebar, main area
+  and player bar, like Spotify but with a red and black color scheme.
+- Designed the track list, album cards, shortcuts and player controls.
+- Cover art is made with CSS gradients, so no image files are needed.
+- The page is still static: buttons are connected on Day 5.

@@ -1,0 +1,203 @@
+/* Playlist - main stylesheet: layout, colors and basic components.
+   The design follows Spotify's dark layout, but the accent color is red. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #000;
+  --panel: #121212;
+  --card: #181818;
+  --card-hover: #282828;
+  --text: #fff;
+  --muted: #b3b3b3;
+  --accent: #e8112d;        /* red (Spotify uses green here) */
+  --accent-hover: #ff3049;
+  --radius: 8px;
+}
+
+html, body { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  overflow: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul { list-style: none; }
+.icon { width: 24px; height: 24px; fill: currentColor; flex-shrink: 0; }
+
+/* scrollbars */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: #3a3a3a; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+
+/* ---------- page grid: sidebar | main, player at the bottom ---------- */
+.app {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) 84px;
+  grid-template-areas: "side main" "player player";
+  height: 100vh;
+  gap: 8px;
+  padding: 8px;
+}
+
+/* ---------- sidebar ---------- */
+.sidebar { grid-area: side; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.panel { background: var(--panel); border-radius: var(--radius); padding: 12px; }
+
+.logo { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; padding: 8px 12px 16px; }
+.logo-mark {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-mark .icon { width: 18px; height: 18px; }
+
+.nav-link {
+  display: flex; align-items: center; gap: 16px;
+  padding: 10px 12px; border-radius: 6px;
+  color: var(--muted); font-size: 15px; font-weight: 700;
+  transition: color .15s;
+}
+.nav-link:hover, .nav-link.active { color: var(--text); }
+
+.library { flex: 1; overflow-y: auto; min-height: 0; }
+.library-title {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 8px 16px; color: var(--muted); font-size: 15px; font-weight: 700;
+}
+.library-item { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 6px; }
+.library-item:hover { background: #1f1f1f; }
+.item-title { font-weight: 600; }
+.item-sub, .library-hint { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.library-hint { padding: 8px; line-height: 1.5; }
+
+/* ---------- cover art (colored squares instead of images) ---------- */
+.cover {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--c1, #e8112d), var(--c2, #3b0a12));
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+.cover.small { width: 48px; height: 48px; }
+.cover.liked { --c1: #e8112d; --c2: #6b0a17; }
+.c1 { --c1: #e8112d; --c2: #4a0810; }
+.c2 { --c1: #ff5a36; --c2: #5a1010; }
+.c3 { --c1: #8e0f1f; --c2: #1a1a1a; }
+.c4 { --c1: #d1d1d1; --c2: #3a3a3a; }
+.c5 { --c1: #ff2d55; --c2: #2b0a1a; }
+
+/* ---------- main area ---------- */
+.main {
+  grid-area: main;
+  background: linear-gradient(180deg, #3d0b14 0, var(--panel) 320px) no-repeat, var(--panel);
+  border-radius: var(--radius);
+  overflow-y: auto;
+  padding: 0 24px 24px;
+}
+.greeting { font-size: 30px; font-weight: 800; padding: 24px 0 16px; }
+.main section { margin-bottom: 32px; }
+.section-title { font-size: 22px; font-weight: 800; margin: 8px 0 16px; }
+
+.shortcuts { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-bottom: 32px; }
+.shortcut {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255, 255, 255, .08);
+  border-radius: 4px; overflow: hidden; font-weight: 700;
+  transition: background .2s;
+}
+.shortcut:hover { background: rgba(255, 255, 255, .18); }
+.shortcut .cover { width: 56px; height: 56px; border-radius: 0; }
+
+/* ---------- track list ---------- */
+.track-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr) 72px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 4px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.track-row:hover { background: rgba(255, 255, 255, .1); }
+.track-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.track-title { color: var(--text); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track-artist { font-size: 13px; }
+.track-artist:hover { color: var(--text); text-decoration: underline; }
+.track-album { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track-actions { display: flex; gap: 8px; justify-content: flex-end; align-items: center; }
+.track-row.playing .track-title, .track-row.playing .num { color: var(--accent); }
+
+.heart { display: flex; color: var(--muted); }
+.heart .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+.heart:hover { color: var(--text); }
+.heart.liked .icon { fill: var(--accent); stroke: var(--accent); }
+
+/* ---------- album / artist cards ---------- */
+.card-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+.card { display: block; background: var(--card); border-radius: 8px; padding: 16px; transition: background .2s; }
+.card:hover { background: var(--card-hover); }
+.card .cover { width: 100%; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
+.card-title { font-weight: 700; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-sub { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.play-btn {
+  position: absolute; right: 8px; bottom: 8px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 8px rgba(0, 0, 0, .3);
+  opacity: 0; transform: translateY(8px);
+  transition: opacity .2s, transform .2s;
+}
+.card:hover .play-btn { opacity: 1; transform: none; }
+.play-btn:hover { background: var(--accent-hover); transform: scale(1.06) !important; }
+
+/* ---------- player bar ---------- */
+.player {
+  grid-area: player;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+}
+.now-playing { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.np-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-artist { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+.player-center { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.controls { display: flex; align-items: center; gap: 20px; }
+.ctrl { display: flex; color: var(--muted); }
+.ctrl:hover { color: var(--text); }
+.ctrl.play {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #fff; color: #000;
+  align-items: center; justify-content: center;
+}
+.ctrl.play:hover { color: #000; transform: scale(1.06); }
+
+.progress { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 560px; color: var(--muted); font-size: 12px; }
+.progress span { width: 40px; text-align: center; }
+.player-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; color: var(--muted); }
+.player-right .range { width: 110px; }
+
+/* range sliders (seek bar and volume): the filled part follows --pct */
+.range {
+  -webkit-appearance: none; appearance: none;
+  height: 4px; border-radius: 2px; outline: none; cursor: pointer;
+  background: linear-gradient(to right, #fff var(--pct, 0%), #4d4d4d var(--pct, 0%));
+}
+.range:hover { background: linear-gradient(to right, var(--accent) var(--pct, 0%), #4d4d4d var(--pct, 0%)); }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #fff; opacity: 0; }
+.range:hover::-webkit-slider-thumb { opacity: 1; }
+.range::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: #fff; opacity: 0; }
+.range:hover::-moz-range-thumb { opacity: 1; }
+.progress .range { flex: 1; }
