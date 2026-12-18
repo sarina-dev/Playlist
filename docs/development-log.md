@@ -37,3 +37,12 @@
   seek bar, current time, duration, volume and the space bar shortcut.
 - Clicking a song or the red play button plays the list from that point.
 - Pages are chosen with the address hash (`#/search`, `#/album/1`, ...).
+
+## Day 6
+- Added sign up and log in windows (`js/user.js`); the token is kept in
+  the browser so the user stays logged in.
+- Added liked songs (heart buttons in the list and in the player bar).
+- Added playlists: create, delete, add songs with the + menu and remove them.
+- The sidebar library now lists the liked songs and the user's playlists.
+- Made the layout responsive for tablets and phones (`css/responsive.css`).
+- Wrote the final README with the known limitations.

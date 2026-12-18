@@ -1,0 +1,62 @@
+/* Styles for login, playlists and the pop-up windows (Day 6). */
+
+[hidden] { display: none !important; }
+
+/* buttons */
+.btn {
+  padding: 10px 24px; border-radius: 500px;
+  font-weight: 700; font-size: 14px;
+  transition: transform .15s, background .15s, color .15s;
+}
+.btn:hover { transform: scale(1.04); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-ghost { color: var(--muted); }
+.btn-ghost:hover { color: var(--text); }
+.user-name { font-weight: 700; }
+.center { display: flex; justify-content: center; }
+
+.icon-btn { display: flex; color: var(--muted); border-radius: 50%; padding: 2px; }
+.icon-btn:hover { color: var(--text); }
+.icon-btn .icon { width: 20px; height: 20px; }
+.library-title .icon-btn { margin-left: auto; }
+
+/* login / new playlist window */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0, 0, 0, .75);
+  display: flex; align-items: center; justify-content: center;
+}
+.modal {
+  position: relative;
+  width: min(400px, 92vw);
+  display: flex; flex-direction: column; gap: 14px;
+  background: #181818; border-radius: 12px; padding: 32px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .7);
+}
+.modal h2 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+.modal input {
+  height: 44px; padding: 0 14px;
+  background: #2a2a2a; border: 1px solid transparent; border-radius: 6px;
+  color: var(--text); font-size: 14px; outline: none;
+}
+.modal input:focus { border-color: var(--accent); }
+.modal .btn { margin-top: 6px; padding: 12px; }
+.form-error { color: #ff6b7d; min-height: 18px; font-size: 13px; }
+.modal-switch, .modal-hint { text-align: center; color: var(--muted); font-size: 13px; }
+.modal-switch a { color: var(--text); font-weight: 700; text-decoration: underline; }
+.modal-close { position: absolute; top: 12px; right: 12px; color: var(--muted); display: flex; }
+.modal-close:hover { color: var(--text); }
+
+/* "add to playlist" menu */
+.menu {
+  position: fixed; z-index: 60; width: 220px; max-height: 270px; overflow-y: auto;
+  background: #282828; border-radius: 6px; padding: 4px;
+  box-shadow: 0 16px 24px rgba(0, 0, 0, .5);
+}
+.menu button { display: block; width: 100%; text-align: left; padding: 10px 12px; border-radius: 4px; }
+.menu button:hover { background: #3e3e3e; }
+.menu-title { color: var(--muted); font-size: 12px; padding: 8px 12px 4px; text-transform: uppercase; }
+.menu-empty { color: var(--muted); padding: 8px 12px; font-size: 13px; }
+
+.now-playing .heart { margin-left: 4px; }

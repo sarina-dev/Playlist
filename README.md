@@ -8,7 +8,8 @@ University course project.
 - Search for music
 - Create playlists
 - Save favorite tracks
-- Music player (planned: play, pause, next, previous, seek bar)
+- Music player with play, pause, next, previous, seek bar and volume
+- Sign up and log in, with your own liked songs and playlists
 
 ## Tech stack
 - **Backend:** Python, FastAPI, SQLite, SQLAlchemy
@@ -62,12 +63,23 @@ To use the endpoints that need a login in the `/docs` page: call
 The website is plain HTML, CSS and JavaScript, so nothing needs to be installed.
 1. Start the backend (see above).
 2. Open `web/index.html` in your browser.
+3. Log in with the demo account (`demo` / `demo1234`) or create your own.
+
+The songs are streamed from the internet (SoundHelix example songs), so an
+internet connection is needed to hear them.
 
 ## Run the tests
 ```bash
 cd backend
 pytest
 ```
+
+## Known limitations
+- The song lengths stored in the database are placeholders; the player
+  shows the real length of the audio file.
+- Login uses a simple signed token made with the Python standard library.
+  A real production site would use a well-tested library and HTTPS.
+- All artist, album and song names are made up.
 
 ## Status
 See [docs/development-log.md](docs/development-log.md).
