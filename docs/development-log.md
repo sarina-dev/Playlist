@@ -28,3 +28,12 @@
 - Designed the track list, album cards, shortcuts and player controls.
 - Cover art is made with CSS gradients, so no image files are needed.
 - The page is still static: buttons are connected on Day 5.
+
+## Day 5
+- Connected the website to the backend with `fetch` (`js/api.js`).
+- The home page now shows real tracks, albums and artists from the API.
+- Added album and artist pages and a search page with live results.
+- Built the music player (`js/player.js`): play, pause, next, previous,
+  seek bar, current time, duration, volume and the space bar shortcut.
+- Clicking a song or the red play button plays the list from that point.
+- Pages are chosen with the address hash (`#/search`, `#/album/1`, ...).
